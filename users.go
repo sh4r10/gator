@@ -56,3 +56,23 @@ func handlerCreateUser(s *state, cmd command) error {
 	fmt.Println(user)
 	return nil
 }
+
+func handlerGetUsers(s *state, cmd command) error {
+	if len(cmd.args) != 0 {
+		return fmt.Errorf("the users handler expects no arguments.")
+	}
+	users, err := s.db.GetAllUsers(context.Background())
+	if err != nil {
+		return fmt.Errorf("Unable to fetch users, something went wrong.")
+	}
+
+	for _, user := range users {
+		fmt.Printf("* %v", user.Name)
+		if s.config.CurrentUsername == user.Name {
+			fmt.Print(" (current)")
+		}
+		fmt.Println()
+	}
+
+	return nil
+}

@@ -42,6 +42,9 @@ func main() {
 
 	cmds.register("login", handlerLogin)
 	cmds.register("register", handlerCreateUser)
+	cmds.register("reset", handlerResetUsers)
+	cmds.register("users", handlerGetUsers)
+	cmds.register("agg", handlerAgg)
 
 	programState.db = queries
 
