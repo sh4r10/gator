@@ -11,7 +11,7 @@ import (
 
 func handlerLogin(s *state, cmd command) error {
 	if len(cmd.args) != 1 {
-		return fmt.Errorf("the login handler expects a single argument, the username.")
+		return fmt.Errorf("Usage: gator login <username>")
 	}
 	username := cmd.args[0]
 	user, err := s.db.GetUserByName(context.Background(), username)
@@ -28,7 +28,7 @@ func handlerLogin(s *state, cmd command) error {
 
 func handlerCreateUser(s *state, cmd command) error {
 	if len(cmd.args) != 1 {
-		return fmt.Errorf("the create user handler expects a single argument, the username.")
+		return fmt.Errorf("Usage: gator register <username>")
 	}
 	username := cmd.args[0]
 	// check if user exists
@@ -59,7 +59,7 @@ func handlerCreateUser(s *state, cmd command) error {
 
 func handlerGetUsers(s *state, cmd command) error {
 	if len(cmd.args) != 0 {
-		return fmt.Errorf("the users handler expects no arguments.")
+		return fmt.Errorf("Usage: gator users")
 	}
 	users, err := s.db.GetAllUsers(context.Background())
 	if err != nil {
