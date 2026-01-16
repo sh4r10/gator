@@ -49,9 +49,10 @@ func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	feed.Channel.Title = html.UnescapeString(feed.Channel.Title)
 	feed.Channel.Description = html.UnescapeString(feed.Channel.Description)
 
-	for _, entry := range feed.Channel.Item {
+	for i, entry := range feed.Channel.Item {
 		entry.Title = html.UnescapeString(entry.Title)
 		entry.Description = html.UnescapeString(entry.Description)
+		feed.Channel.Item[i] = entry
 	}
 
 	return &feed, nil
